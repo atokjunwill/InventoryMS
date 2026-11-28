@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="description" content="InventoryMS: a responsive inventory management app with stock alerts, suppliers, sales tracking and reports. Built with HTML, CSS and JavaScript.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>InventoryMS</title>
@@ -105,6 +107,11 @@
         <section id="dashboard" class="page active">
           <h1>Dashboard</h1>
           <p class="subtitle">Welcome back! Here's what's happening today.</p>
+
+          <div class="demo-bar">
+            <button class="btn btn-ghost btn-small" id="loadDemoBtn">Load demo sales</button>
+            <button class="btn btn-ghost btn-small" id="resetDataBtn">Reset all data</button>
+          </div>
 
           <!-- Stat cards -->
           <div class="stat-grid">

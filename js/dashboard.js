@@ -165,3 +165,54 @@ document.getElementById('activityList').addEventListener('click', event => {
   const row = event.target.closest('[data-goto]');
   if (row) showPage(row.dataset.goto);     // showPage is defined in app.js
 });
+
+// ---------- Demo data (for portfolio visitors) ----------
+function loadDemoSales() {
+  if (products.length === 0) {
+    showToast('Add some products first.', 'warning');
+    return;
+  }
+
+  const customers = ['Acme Corp', 'Tech Solutions', 'Global Inc', 'Bright Labs', 'Walk-in customer'];
+  const demo = [];
+
+  for (let i = 0; i < 18; i++) {
+    const product = products[Math.floor(Math.random() * products.length)];
+    const quantity = 1 + Math.floor(Math.random() * 4);
+
+    // Spread the sales over the last 40 days so "this month vs last month" has data
+    const date = new Date();
+    date.setDate(date.getDate() - Math.floor(Math.random() * 40));
+    date.setHours(9 + Math.floor(Math.random() * 9), Math.floor(Math.random() * 60));
+
+    demo.push({
+      id: generateId(),
+      productId: product.id,
+      productName: product.name,
+      sku: product.sku,
+      quantity,
+      unitPrice: product.price,
+      total: Math.round(product.price * quantity * 100) / 100,
+      customer: customers[Math.floor(Math.random() * customers.length)],
+      date: date.toISOString()
+    });
+  }
+
+  sales = [...demo, ...sales].sort((a, b) => new Date(b.date) - new Date(a.date));
+  saveData('sales', sales);
+
+  renderProducts();
+  renderSales();
+  showToast('Demo sales loaded. Check Reports!', 'success');
+}
+
+document.getElementById('loadDemoBtn').addEventListener('click', loadDemoSales);
+
+document.getElementById('resetDataBtn').addEventListener('click', () => {
+  if (confirm('Reset all data back to the starting samples?')) {
+    ['products', 'suppliers', 'sales', 'stockMovements'].forEach(key =>
+      localStorage.removeItem(key)
+    );
+    location.reload();
+  }
+});
